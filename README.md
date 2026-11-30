@@ -1,5 +1,8 @@
 # Модуль запуска unit-тестов и формирования отчёта
 
+[![CI](https://github.com/kemple5/unit-test-reporter/actions/workflows/ci.yml/badge.svg?branch=feature%2F1-test-report)](https://github.com/kemple5/unit-test-reporter/actions/workflows/ci.yml)
+[![Покрытие локального прогона](https://img.shields.io/badge/покрытие_локального_прогона-100%25-brightgreen)](docs/qa.md)
+
 Консольная команда запускает pytest для Python-проекта и сохраняет отчёты о покрытии исходных строк.
 
 ```sh
@@ -18,4 +21,5 @@ CLI проверяет параметры и запускает pytest отде�
 - [Диаграммы и требования](docs/architecture.md)
 - [Проверки и сценарий защиты](docs/qa.md)
 - [Изменения версии](CHANGELOG.md)
+
 
