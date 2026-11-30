@@ -18,6 +18,22 @@ jobs:
       - run: ruff format --check .
       - run: python -m build
       - run: test-report --min-coverage 80
+      - name: Verify coverage threshold and report output
+        shell: bash
+        run: |
+          test-report --source demo_app --output reports/demo --min-coverage 80 demo/tests
+          status=0
+          test-report --source demo_app --output reports/below --min-coverage 100 demo/tests || status=$?
+          test "$status" -eq 1
+          test -s reports/below/html/index.html
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("reports/below/coverage.json").read_text())
+          assert 80 <= data["totals"]["percent_covered"] < 100
+          assert any(3 in entry["missing_lines"] for entry in data["files"].values())
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

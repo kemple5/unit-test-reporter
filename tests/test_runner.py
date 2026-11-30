@@ -10,11 +10,20 @@ def test_valid_threshold(value):
     assert percentage(value) == float(value)
 
 
-@pytest.mark.parametrize("value", ["-1", "101", "nan", "invalid"])
-def test_invalid_threshold(value):
+@pytest.mark.parametrize(
+    ("value", "message"),
+    [
+        ("-1", "between 0 and 100"),
+        ("101", "between 0 and 100"),
+        ("nan", "between 0 and 100"),
+        ("invalid", "must be a number"),
+    ],
+)
+def test_invalid_threshold(value, message, capsys):
     with pytest.raises(SystemExit) as error:
         main(["--min-coverage", value])
     assert error.value.code == 2
+    assert message in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("status", [0, 1, 5])

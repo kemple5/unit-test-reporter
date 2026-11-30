@@ -6,7 +6,12 @@ from pathlib import Path
 
 
 def percentage(value: str) -> float:
-    number = float(value)
+    try:
+        number = float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(
+            "coverage threshold must be a number"
+        ) from error
     if not math.isfinite(number) or not 0 <= number <= 100:
         raise argparse.ArgumentTypeError("coverage threshold must be between 0 and 100")
     return number
